@@ -4,11 +4,17 @@ $dark-night: #0a0a0a;
 $neon-red: #ff003c;
 $deep-purple: #2d004d;
 
+// Define la familia de fuente de lujo
+$font-family-luxury: "Cinzel", serif;
+
+// Aplícala a todos los encabezados por defecto
+$headings-font-family: $font-family-luxury;
+
 // Sobrescribir variables de Bootstrap
 $primary: $gold;
 $body-bg: $dark-night;
 $body-color: #ffffff;
-$font-family-sans-serif: 'Montserrat', sans-serif;
+$font-family-sans-serif: "Montserrat", sans-serif;
 
 // Personalizar bordes y sombras para que se vean "Premium"
 $border-radius: 0; // El lujo moderno suele ser angular o muy redondeado

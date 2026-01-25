@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verificación de Edad | Paradise Casino</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Goldman:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: radial-gradient(circle, #1a1a1a 0%, #000 100%);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .verify-card {
+        background: rgba(20, 20, 20, 0.9);
+        border: 2px solid #d4af37;
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        padding: 3rem;
+        border-radius: 10px;
+        max-width: 500px;
+        width: 90%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="verify-card text-center">
+      <h1 class="gold-neon mb-4">BIENVENIDO A PARADISE</h1>
+      <p class="text-white mb-4">
+        Debes ser mayor de 25 años para acceder al casino.
+      </p>
+
+      <div class="mb-4">
+        <label class="text-gold d-block mb-2 small fw-bold"
+          >FECHA DE NACIMIENTO</label
+        >
+        <input
+          type="date"
+          id="birthdate"
+          class="form-control bg-dark text-white border-warning text-center"
+        />
+      </div>
+
+      <button onclick="verificarEdad()" class="btn btn-gold w-100 fw-bold py-3">
+        ENTRAR
+      </button>
+      <div id="error-msg" class="text-danger mt-3 small" style="display: none">
+        Lo sentimos, debes ser mayor de edad para acceder.
+      </div>
+    </div>
+
+    <script>
+      function verificarEdad() {
+        const input = document.getElementById("birthdate").value;
+        const errorMsg = document.getElementById("error-msg");
+
+        if (!input) return;
+
+        const nacimiento = new Date(input);
+        const hoy = new Date();
+        let edad = hoy.getFullYear() - nacimiento.getFullYear();
+        const mes = hoy.getMonth() - nacimiento.getMonth();
+
+        if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) {
+          edad--;
+        }
+
+        if (edad >= 25) {
+          // Guardamos en el navegador que ya verificó la edad
+          localStorage.setItem("esMayorDeEdad", "true");
+          window.location.href = "index.html";
+        } else {
+          errorMsg.style.display = "block";
+        }
+      }
+    </script>
+  </body>
+</html>

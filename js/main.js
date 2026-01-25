@@ -1,3 +1,9 @@
+(function() {
+    if (localStorage.getItem('esMayorDeEdad') !== 'true' && !window.location.href.includes('verificar.html')) {
+        window.location.href = 'verificar.html';
+    }
+})();
+
 window.addEventListener('scroll', function() {
     const nav = document.getElementById('mainNavbar');
     if (window.scrollY > 20) {
