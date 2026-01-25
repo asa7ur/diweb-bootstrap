@@ -1,46 +1,20 @@
-// 1. Forzar Cinzel en las variables de ambos temas (Light y Dark)
-:root,
-[data-bs-theme="light"],
-[data-bs-theme="dark"] {
-  --bs-font-sans-serif: "Cinzel", serif !important;
-  --bs-body-font-family: "Cinzel", serif !important;
-}
-
-// 2. Forzar manualmente en todos los títulos para asegurar el resultado
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-.h1,
-.h2,
-.h3,
-.h4,
-.h5,
-.h6,
-.display-1,
-.display-4,
-.navbar-brand,
-.gold-neon {
-  font-family: "Cinzel", serif !important;
-}
+@use "variables" as *;
 
 .navbar {
   transition: all 0.5s ease-in-out;
-  padding: 1.5rem 0; // Más alta al principio
+  padding: 1.5rem 0;
   background: transparent;
 
-  // Clase que añadiremos con JavaScript al hacer scroll
   &.scrolled {
     padding: 0.8rem 0;
-    background: rgba(10, 10, 10, 0.9); // Negro semi-transparente
-    backdrop-filter: blur(10px); // Efecto cristal esmerilado
+    background: rgba(10, 10, 10, 0.9);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba($gold, 0.5);
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
   }
 
   .navbar-brand {
+    font-family: "Goldman", sans-serif;
     font-size: 1.8rem;
     letter-spacing: -1px;
   }
@@ -87,8 +61,6 @@ h6,
     left: 50%;
     min-width: 100%;
     min-height: 100%;
-    width: auto;
-    height: auto;
     z-index: -2;
     transform: translate(-50%, -50%);
     filter: brightness(0.5) contrast(1.2) saturate(1.5);
@@ -110,7 +82,6 @@ h6,
   }
 }
 
-// Efecto Neón Dorado
 .gold-neon {
   color: $gold;
   text-shadow:
@@ -121,26 +92,17 @@ h6,
   letter-spacing: 5px;
 }
 
-// Botón personalizado de Oro
 .btn-gold {
-  background: linear-gradient(
-    45deg,
-    #bf953f,
-    #fcf6ba,
-    #b38728,
-    #fbf5b7,
-    #aa771c
-  );
+  background: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
   border: none;
   color: #000;
-  transition: all 0.3s ease;
+  transition: all 0.3s Proxy;
   &:hover {
     transform: scale(1.05) translateY(-3px);
     box-shadow: 0 10px 20px rgba($gold, 0.4);
   }
 }
 
-// Variables extras para esta sección
 .gold-text {
   color: $gold;
   text-transform: uppercase;
@@ -169,17 +131,13 @@ h6,
       transform: scale(1.1);
       filter: grayscale(0%) brightness(1.2);
     }
-
-    .game-overlay {
-      opacity: 1;
-    }
+    .game-overlay { opacity: 1; }
   }
 }
 
 .game-img-wrapper {
   position: relative;
   overflow: hidden;
-
   img {
     transition: all 0.5s ease;
     filter: grayscale(30%) brightness(0.8);
@@ -190,10 +148,8 @@ h6,
 
 .game-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
   background: rgba(0, 0, 0, 0.6);
   display: flex;
   align-items: center;
@@ -202,11 +158,9 @@ h6,
   transition: opacity 0.3s ease;
 }
 
-// Indicador de "En Vivo" pulsante
 .live-indicator {
   display: inline-block;
-  width: 12px;
-  height: 12px;
+  width: 12px; height: 12px;
   background-color: #ff0000;
   border-radius: 50%;
   margin-right: 10px;
@@ -215,21 +169,11 @@ h6,
 }
 
 @keyframes pulse-red {
-  0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
-  }
-  70% {
-    transform: scale(1);
-    box-shadow: 0 0 0 10px rgba(255, 0, 0, 0);
-  }
-  100% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
-  }
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 0, 0, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
 }
 
-// Estilo de la Tabla
 .win-table-container {
   background: rgba(20, 20, 20, 0.8);
   border: 1px solid rgba($gold, 0.2);
@@ -239,7 +183,6 @@ h6,
 
 .custom-table {
   margin-bottom: 0;
-
   thead th {
     border-bottom: 2px solid $gold;
     color: $gold;
@@ -247,32 +190,18 @@ h6,
     letter-spacing: 2px;
     text-transform: uppercase;
   }
-
   tbody tr {
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     transition: background 0.3s ease;
-
-    &:hover {
-      background: rgba($gold, 0.05) !important;
-    }
+    &:hover { background: rgba($gold, 0.05) !important; }
   }
 }
 
-// Fila de "Nuevo Ganador" con efecto de brillo
-.new-win {
-  animation: gold-flash 2s infinite;
-}
+.new-win { animation: gold-flash 2s infinite; }
 
 @keyframes gold-flash {
-  0% {
-    background-color: transparent;
-  }
-  50% {
-    background-color: rgba($gold, 0.1);
-  }
-  100% {
-    background-color: transparent;
-  }
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba($gold, 0.1); }
 }
 
 .gold-neon-static {
@@ -284,22 +213,16 @@ h6,
 .footer-vip {
   background: linear-gradient(to top, #000, #0a0a0a);
   border-top: 1px solid rgba($gold, 0.3);
-
   .footer-links a {
     color: #666;
     text-decoration: none;
     font-size: 0.9rem;
-    transition: all 0.3s ease;
+    transition: all 0.3s Proxy;
     line-height: 2;
-
-    &:hover {
-      color: $gold;
-      padding-left: 5px;
-    }
+    &:hover { color: $gold; padding-left: 5px; }
   }
 }
 
-// El Wrapper del Input con efecto Neón Animado
 .neon-input-wrapper {
   position: relative;
   padding: 2px;
@@ -310,10 +233,8 @@ h6,
   &::before {
     content: "";
     position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
     background: conic-gradient(transparent, transparent, transparent, $gold);
     animation: rotate-neon 4s linear infinite;
   }
@@ -322,14 +243,10 @@ h6,
     position: relative;
     z-index: 1;
     background: #111 !important;
-    &:focus {
-      box-shadow: none;
-    }
+    &:focus { box-shadow: none; }
   }
 }
 
 @keyframes rotate-neon {
-  100% {
-    transform: rotate(1turn);
-  }
+  100% { transform: rotate(1turn); }
 }

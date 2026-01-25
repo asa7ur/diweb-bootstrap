@@ -1,17 +1,8 @@
-// scss/main.scss
+// 1. Exportamos tus variables para que Bootstrap las detecte
+@forward "variables";
 
-// 1. Cargamos tus variables primero
-@use "variables" as vars;
+// 2. Cargamos Bootstrap (usará tus variables automáticamente)
+@use "../node_modules/bootstrap/scss/bootstrap";
 
-// 2. Cargamos Bootstrap y le pasamos tus variables para que las use al compilar
-@use "../node_modules/bootstrap/scss/bootstrap" with (
-  $primary: vars.$gold,
-  $body-bg: vars.$dark-night,
-  $body-color: #ffffff,
-  $font-family-sans-serif: ("Cinzel", serif),
-  $headings-font-family: ("Cinzel", serif),
-  $border-radius: 0
-);
-
-// 3. Cargamos tus estilos personalizados
+// 3. Cargamos tus estilos específicos
 @use "custom";

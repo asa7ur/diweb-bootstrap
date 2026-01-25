@@ -71,17 +71,17 @@
   --bs-dark-border-subtle: #adb5bd;
   --bs-white-rgb: 255, 255, 255;
   --bs-black-rgb: 0, 0, 0;
-  --bs-font-sans-serif: "Montserrat", sans-serif;
+  --bs-font-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --bs-font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --bs-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0));
   --bs-body-font-family: var(--bs-font-sans-serif);
   --bs-body-font-size: 1rem;
   --bs-body-font-weight: 400;
   --bs-body-line-height: 1.5;
-  --bs-body-color: #ffffff;
-  --bs-body-color-rgb: 255, 255, 255;
-  --bs-body-bg: #0a0a0a;
-  --bs-body-bg-rgb: 10, 10, 10;
+  --bs-body-color: #212529;
+  --bs-body-color-rgb: 33, 37, 41;
+  --bs-body-bg: #fff;
+  --bs-body-bg-rgb: 255, 255, 255;
   --bs-emphasis-color: #000;
   --bs-emphasis-color-rgb: 0, 0, 0;
   --bs-secondary-color: rgba(33, 37, 41, 0.75);
@@ -105,14 +105,14 @@
   --bs-border-style: solid;
   --bs-border-color: #dee2e6;
   --bs-border-color-translucent: rgba(0, 0, 0, 0.175);
-  --bs-border-radius: 0;
+  --bs-border-radius: 0.375rem;
   --bs-border-radius-sm: 0.25rem;
   --bs-border-radius-lg: 0.5rem;
   --bs-border-radius-xl: 1rem;
   --bs-border-radius-xxl: 2rem;
   --bs-border-radius-2xl: var(--bs-border-radius-xxl);
   --bs-border-radius-pill: 50rem;
-  --bs-box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  --bs-box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
   --bs-box-shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
   --bs-box-shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
   --bs-box-shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.075);
@@ -5286,7 +5286,7 @@ textarea.form-control-lg {
   background: transparent var(--bs-btn-close-bg) center/1em auto no-repeat;
   filter: var(--bs-btn-close-filter);
   border: 0;
-  border-radius: 0;
+  border-radius: 0.375rem;
   opacity: var(--bs-btn-close-opacity);
 }
 .btn-close:hover {
@@ -11913,8 +11913,6 @@ textarea.form-control-lg {
   left: 50%;
   min-width: 100%;
   min-height: 100%;
-  width: auto;
-  height: auto;
   z-index: -2;
   transform: translate(-50%, -50%);
   filter: brightness(0.5) contrast(1.2) saturate(1.5);
@@ -11940,7 +11938,7 @@ textarea.form-control-lg {
   background: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
   border: none;
   color: #000;
-  transition: all 0.3s ease;
+  transition: all 0.3s Proxy;
 }
 .btn-gold:hover {
   transform: scale(1.05) translateY(-3px);
@@ -12002,6 +12000,122 @@ textarea.form-control-lg {
   justify-content: center;
   opacity: 0;
   transition: opacity 0.3s ease;
+}
+
+.live-indicator {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background-color: #ff0000;
+  border-radius: 50%;
+  margin-right: 10px;
+  box-shadow: 0 0 10px #ff0000;
+  animation: pulse-red 1.5s infinite;
+}
+
+@keyframes pulse-red {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(255, 0, 0, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
+  }
+}
+.win-table-container {
+  background: rgba(20, 20, 20, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.custom-table {
+  margin-bottom: 0;
+}
+.custom-table thead th {
+  border-bottom: 2px solid #d4af37;
+  color: #d4af37;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.custom-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.3s ease;
+}
+.custom-table tbody tr:hover {
+  background: rgba(212, 175, 55, 0.05) !important;
+}
+
+.new-win {
+  animation: gold-flash 2s infinite;
+}
+
+@keyframes gold-flash {
+  0%, 100% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: rgba(212, 175, 55, 0.1);
+  }
+}
+.gold-neon-static {
+  color: #d4af37;
+  text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+  font-weight: 900;
+}
+
+.footer-vip {
+  background: linear-gradient(to top, #000, #0a0a0a);
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+}
+.footer-vip .footer-links a {
+  color: #666;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.3s Proxy;
+  line-height: 2;
+}
+.footer-vip .footer-links a:hover {
+  color: #d4af37;
+  padding-left: 5px;
+}
+
+.neon-input-wrapper {
+  position: relative;
+  padding: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.neon-input-wrapper::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(transparent, transparent, transparent, #d4af37);
+  animation: rotate-neon 4s linear infinite;
+}
+.neon-input-wrapper input {
+  position: relative;
+  z-index: 1;
+  background: #111 !important;
+}
+.neon-input-wrapper input:focus {
+  box-shadow: none;
+}
+
+@keyframes rotate-neon {
+  100% {
+    transform: rotate(1turn);
+  }
 }
 
 /*# sourceMappingURL=main.css.map */

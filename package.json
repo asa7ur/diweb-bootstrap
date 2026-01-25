@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "compile-sass": "sass scss/main.scss css/main.css --watch --quiet-deps",
+    "compile-sass": "sass scss/main.scss css/main.css --watch --quiet-deps --silence-deprecation=import,color-functions,global-builtin",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
