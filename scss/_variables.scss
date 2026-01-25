@@ -8,8 +8,8 @@ $deep-purple: #2d004d;
 $primary: $gold;
 $body-bg: $dark-night;
 $body-color: #ffffff;
+$font-family-sans-serif: 'Montserrat', sans-serif;
 
-// Personalizar bordes y sombras
-$border-radius: 0;
+// Personalizar bordes y sombras para que se vean "Premium"
+$border-radius: 0; // El lujo moderno suele ser angular o muy redondeado
 $box-shadow: 0 0 20px rgba($gold, 0.3);
-$--bs-font-sans-serif: "Cinzel", sans-serif;

@@ -1,8 +1,16 @@
-// 1. Exportamos tus variables para que Bootstrap las detecte
-@forward "variables";
+// 1. Funciones y variables obligatorias de Bootstrap
+@import "../node_modules/bootstrap/scss/functions";
+@import "../node_modules/bootstrap/scss/variables";
+@import "../node_modules/bootstrap/scss/maps";
+@import "../node_modules/bootstrap/scss/mixins";
+@import "../node_modules/bootstrap/scss/utilities";
 
-// 2. Cargamos Bootstrap (usará tus variables automáticamente)
-@use "../node_modules/bootstrap/scss/bootstrap";
+// 2. TUS variables personalizadas (Las Vegas style)
+// Importante: Esto debe ir después de las funciones pero antes del resto de Bootstrap
+@import "variables";
 
-// 3. Cargamos tus estilos específicos
-@use "custom";
+// 3. El resto de Bootstrap
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+// 4. Tus estilos específicos
+@import "custom";
