@@ -1,16 +1,17 @@
-// 1. Funciones y variables obligatorias de Bootstrap
-@import "../node_modules/bootstrap/scss/functions";
-@import "../node_modules/bootstrap/scss/variables";
-@import "../node_modules/bootstrap/scss/maps";
-@import "../node_modules/bootstrap/scss/mixins";
-@import "../node_modules/bootstrap/scss/utilities";
+// scss/main.scss
 
-// 2. TUS variables personalizadas (Las Vegas style)
-// Importante: Esto debe ir después de las funciones pero antes del resto de Bootstrap
-@import "variables";
+// 1. Cargamos tus variables primero
+@use "variables" as vars;
 
-// 3. El resto de Bootstrap
-@import "../node_modules/bootstrap/scss/bootstrap";
+// 2. Cargamos Bootstrap y le pasamos tus variables para que las use al compilar
+@use "../node_modules/bootstrap/scss/bootstrap" with (
+  $primary: vars.$gold,
+  $body-bg: vars.$dark-night,
+  $body-color: #ffffff,
+  $font-family-sans-serif: ("Cinzel", serif),
+  $headings-font-family: ("Cinzel", serif),
+  $border-radius: 0
+);
 
-// 4. Tus estilos específicos
-@import "custom";
+// 3. Cargamos tus estilos personalizados
+@use "custom";

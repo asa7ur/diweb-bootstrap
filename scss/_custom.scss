@@ -1,3 +1,31 @@
+// 1. Forzar Cinzel en las variables de ambos temas (Light y Dark)
+:root,
+[data-bs-theme="light"],
+[data-bs-theme="dark"] {
+  --bs-font-sans-serif: "Cinzel", serif !important;
+  --bs-body-font-family: "Cinzel", serif !important;
+}
+
+// 2. Forzar manualmente en todos los títulos para asegurar el resultado
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+.display-1,
+.display-4,
+.navbar-brand,
+.gold-neon {
+  font-family: "Cinzel", serif !important;
+}
+
 .navbar {
   transition: all 0.5s ease-in-out;
   padding: 1.5rem 0; // Más alta al principio
@@ -13,7 +41,6 @@
   }
 
   .navbar-brand {
-    font-family: "Goldman", sans-serif;
     font-size: 1.8rem;
     letter-spacing: -1px;
   }
