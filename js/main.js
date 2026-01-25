@@ -1,6 +1,6 @@
 window.addEventListener('scroll', function() {
     const nav = document.getElementById('mainNavbar');
-    if (window.scrollY > 50) {
+    if (window.scrollY > 20) {
         nav.classList.add('scrolled');
     } else {
         nav.classList.remove('scrolled');
@@ -14,8 +14,8 @@ const jackpotElement = document.querySelector('.gold-neon-static');
 if(jackpotElement) {
     setInterval(() => {
         // Incremento aleatorio entre 0.01 y 0.50
-        jackpotAmount += Math.random() * 0.5;
-        jackpotElement.innerText = '$' + jackpotAmount.toLocaleString('en-US', {
+        jackpotAmount += Math.random() * 500;
+        jackpotElement.innerText = '$' + jackpotAmount.toLocaleString('es-ES', {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2
         });
