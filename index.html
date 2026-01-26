@@ -12,10 +12,6 @@
       rel="stylesheet"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
     />
@@ -23,7 +19,7 @@
   <body>
     <nav class="navbar navbar-expand-lg fixed-top navbar-dark" id="mainNavbar">
       <div class="container">
-        <a class="navbar-brand fw-black gold-neon" href="#">
+        <a class="btn navbar-brand fw-black gold-neon">
           PARADISE<span class="text-white">CASINO</span>
         </a>
 
@@ -38,17 +34,17 @@
 
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto align-items-center">
-            <li class="nav-item">
-              <a class="nav-link active" href="#">INICIO</a>
+            <li class="btn nav-item">
+              <a class="nav-link">INICIO</a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">JUEGOS</a>
+            <li class="btn nav-item">
+              <a class="nav-link">JUEGOS</a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">PROMOCIONES</a>
+            <li class="btn nav-item">
+              <a class="nav-link">PROMOCIONES</a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">VIP</a>
+            <li class="btn nav-item">
+              <a class="nav-link">VIP</a>
             </li>
             <li class="nav-item ms-lg-4">
               <a href="#" class="btn btn-outline-gold btn-sm px-4 fw-bold"
@@ -74,7 +70,9 @@
         <h1 class="title-text display-1 fw-black text-uppercase gold-neon">
           PARADISE CASINO
         </h1>
-        <p class="lead mb-4 shadow-sm">Donde el exceso es el único estándar.</p>
+        <p class="lead mb-4 shadow-sm text-uppercase">
+          Donde el exceso es el único estándar.
+        </p>
         <div class="d-grid gap-2 d-md-block">
           <a href="#" class="btn btn-gold btn-lg px-5 py-3 fw-bold"
             >JUGAR AHORA</a
@@ -179,7 +177,10 @@
         </div>
 
         <div class="table-responsive win-table-container">
-          <table class="table table-dark table-hover align-middle custom-table">
+          <table
+            class="table table-dark table-hover align-middle custom-table"
+            id="winnersTable"
+          >
             <thead>
               <tr>
                 <th>USUARIO</th>
@@ -188,47 +189,7 @@
                 <th class="text-end">PREMIO</th>
               </tr>
             </thead>
-            <tbody>
-              <tr class="new-win">
-                <td>
-                  <img
-                    src="https://ui-avatars.com/api/?name=J+D&background=d4af37&color=000"
-                    class="rounded-circle me-2"
-                    width="30"
-                  />
-                  Juan D***
-                </td>
-                <td>Ruleta Relámpago</td>
-                <td>12:44:02</td>
-                <td class="text-end fw-bold text-gold">+$1.250,00</td>
-              </tr>
-              <tr>
-                <td>
-                  <img
-                    src="https://ui-avatars.com/api/?name=M+L&background=333&color=fff"
-                    class="rounded-circle me-2"
-                    width="30"
-                  />
-                  Maria L***
-                </td>
-                <td>Blackjack VIP</td>
-                <td>12:43:45</td>
-                <td class="text-end fw-bold text-gold">+$400,00</td>
-              </tr>
-              <tr class="new-win">
-                <td>
-                  <img
-                    src="https://ui-avatars.com/api/?name=A+G&background=d4af37&color=000"
-                    class="rounded-circle me-2"
-                    width="30"
-                  />
-                  Alex G***
-                </td>
-                <td>Mega Moolah</td>
-                <td>12:42:10</td>
-                <td class="text-end fw-bold text-gold">+$12.340,50</td>
-              </tr>
-            </tbody>
+            <tbody id="winnersBody"></tbody>
           </table>
         </div>
       </div>
@@ -316,5 +277,19 @@
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/main.js"></script>
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark border-gold">
+          <div class="modal-body p-1 text-center">
+            <img
+              src=""
+              id="randomImage"
+              class="img-fluid rounded"
+              alt="Animal flipping the bird"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
   </body>
 </html>
